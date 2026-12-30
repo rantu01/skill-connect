@@ -2,25 +2,27 @@
 
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useRef } from "react";
-import { META_PIXEL_ID, isMetaPixelEnabled, trackMetaEvent } from "@/lib/meta-pixel";
+import { useCallback, useEffect, useRef } from "react";
+import { META_PIXEL_ID, isMetaPixelEnabled } from "@/lib/meta-pixel";
+import { trackMetaLead } from "@/lib/meta-track";
 
 export function MetaPixel() {
   const pathname = usePathname();
   const lastUrl = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (!isMetaPixelEnabled()) return;
-    // Initial PageView is fired by the inline snippet (init+track). Fire only on SPA route changes.
-    const url = pathname + (typeof window !== "undefined" ? window.location.search : "");
-    if (lastUrl.current === null) {
-      lastUrl.current = url;
-      return;
-    }
+  // Fires PageView once per URL with a shared event_id on both browser Pixel
+  // and CAPI so Meta can deduplicate (initial load and SPA route changes).
+  const firePageViewOnce = useCallback(() => {
+    if (!isMetaPixelEnabled() || typeof window.fbq !== "function") return;
+    const url = window.location.pathname + window.location.search;
     if (lastUrl.current === url) return;
     lastUrl.current = url;
-    trackMetaEvent("PageView");
-  }, [pathname]);
+    trackMetaLead({ eventName: "PageView" });
+  }, []);
+
+  useEffect(() => {
+    firePageViewOnce();
+  }, [pathname, firePageViewOnce]);
 
   if (!META_PIXEL_ID) return null;
 
@@ -29,6 +31,7 @@ export function MetaPixel() {
       <Script
         id="meta-pixel"
         strategy="afterInteractive"
+        onReady={firePageViewOnce}
         dangerouslySetInnerHTML={{
           __html: `
 !function(f,b,e,v,n,t,s)
@@ -40,7 +43,6 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '${META_PIXEL_ID}');
-fbq('track', 'PageView');
 `,
         }}
       />

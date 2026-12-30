@@ -88,7 +88,10 @@ export function validateContactForm(body: Record<string, unknown>) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-  const trade = typeof body.trade === "string" ? body.trade.trim() : "";
+  // The contact form sends "goal"; accept "trade" for API compatibility.
+  const trade =
+    (typeof body.trade === "string" ? body.trade.trim() : "") ||
+    (typeof body.goal === "string" ? body.goal.trim() : "");
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
   if (!name || name.length < 2) return { valid: false, error: "Name is required." };

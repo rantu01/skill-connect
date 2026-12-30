@@ -18,9 +18,9 @@ export type MetaTrackOptions = {
 };
 
 /**
- * Fires browser Pixel and server Conversions API with the same event_id so
- * Meta can deduplicate. CAPI forwarding happens via a same-origin route so
- * the access token never reaches the browser.
+ * Fires browser Pixel and server Conversions API with the same event_name and
+ * unique event_id so Meta can deduplicate. CAPI forwarding happens via a
+ * same-origin route so the access token never reaches the browser.
  */
 export function trackMetaLead(options: MetaTrackOptions): string | undefined {
   if (!isMetaPixelEnabled()) return undefined;

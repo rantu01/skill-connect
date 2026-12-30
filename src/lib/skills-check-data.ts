@@ -176,5 +176,7 @@ export const SKILLS_CHECK_MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 export const SKILLS_CHECK_ACCEPTED_UPLOADS = [".pdf", ".docx"] as const;
 
 export function qualificationsFor(industry: string): string[] {
-  return (SKILLS_CHECK_QUALIFICATIONS as Record<string, string[]>)[industry] ?? [];
+  const list = (SKILLS_CHECK_QUALIFICATIONS as Record<string, string[]>)[industry] ?? [];
+  // "Not sure yet?" is always offered and always a valid submission.
+  return industry ? [NOT_SURE_YET, ...list] : [];
 }

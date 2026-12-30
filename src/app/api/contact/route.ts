@@ -13,10 +13,14 @@ export async function POST(request: Request) {
 
     const { name, email, phone, trade, message } = validation.data;
 
-    await sendContactEmail({ name, email, phone, trade, message });
-    await sendContactConfirmation(email);
+    const [notificationSent] = await Promise.all([
+      sendContactEmail({ name, email, phone, trade, message }),
+      sendContactConfirmation(email),
+    ]);
 
-    return NextResponse.json({ success: true });
+    // Submission is accepted even when outgoing email delivery is unavailable;
+    // emailDelivered=false lets the browser offer an email-app fallback.
+    return NextResponse.json({ success: true, emailDelivered: notificationSent });
   } catch (error) {
     console.error("Contact API error:", error);
     return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
