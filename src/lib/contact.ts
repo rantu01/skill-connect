@@ -9,7 +9,7 @@ export const ADDRESS_MAP_HREF = "https://maps.app.goo.gl/fMbiYq154ohCwZ9FA";
 export const BOOKING_HREF = "/book";
 export const BOOKING_LABEL = "Book a free skills audit";
 export const QUIZ_HREF = "/skills-check";
-export const QUIZ_LABEL = "Take the 2-minute eligibility quiz";
+export const QUIZ_LABEL = "Take the 60-second eligibility quiz";
 
 export type SkillsCheckPayload = {
   industry: string;
