@@ -73,7 +73,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold">Book online</h3>
                   <p className="mt-1 text-sm text-muted-foreground">Schedule a free skills audit with a consultant at a time that suits you.</p>
-                  <a href={BOOKING_HREF} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{BOOKING_LABEL}</a>
+                  <a href={BOOKING_HREF} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{BOOKING_LABEL}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-card">

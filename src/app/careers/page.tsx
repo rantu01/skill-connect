@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Briefcase, CheckCircle2, Users } from "lucide-react";
@@ -22,16 +25,19 @@ export default function CareersPage() {
               <Briefcase className="size-8 text-accent" />
               <h3 className="mt-4 text-xl font-bold">RPL Assessors</h3>
               <p className="mt-2 text-sm text-muted-foreground">Evaluate trade portfolios and guide candidates through the RPL process.</p>
+              <Button variant="hero" size="lg" className="mt-6" asChild><Link href="/contact">Apply</Link></Button>
             </div>
             <div className="rounded-xl border border-border bg-card p-7 shadow-card">
               <Users className="size-8 text-accent" />
               <h3 className="mt-4 text-xl font-bold">Client Success</h3>
               <p className="mt-2 text-sm text-muted-foreground">Support candidates through the application and evidence collection journey.</p>
+              <Button variant="hero" size="lg" className="mt-6" asChild><Link href="/contact">Apply</Link></Button>
             </div>
             <div className="rounded-xl border border-border bg-card p-7 shadow-card">
               <CheckCircle2 className="size-8 text-accent" />
               <h3 className="mt-4 text-xl font-bold">Operations</h3>
               <p className="mt-2 text-sm text-muted-foreground">Keep the platform running smoothly for candidates and RTO partners.</p>
+              <Button variant="hero" size="lg" className="mt-6" asChild><Link href="/contact">Apply</Link></Button>
             </div>
           </div>
         </div>

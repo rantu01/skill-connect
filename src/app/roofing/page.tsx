@@ -1,10 +1,10 @@
 import { ArrowRight, CheckCircle2, Wrench, XCircle } from "lucide-react";
-import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BOOKING_HREF, PHONE, PHONE_HREF } from "@/lib/contact";
+import { TradeEligibilityQuiz } from "@/components/TradeEligibilityQuiz";
 
 function IconComponent({ name }: { name: string }) {
   return (
@@ -124,7 +124,7 @@ export default function RoofingPage() {
                     </div>
                   ))}
                 </div>
-                <Button variant="hero" size="lg" className="mt-8" asChild><a href={BOOKING_HREF} target="_blank" rel="noreferrer">{tab.cta}<ArrowRight /></a></Button>
+                <Button variant="hero" size="lg" className="mt-8" asChild><a href={BOOKING_HREF}>{tab.cta}<ArrowRight /></a></Button>
               </div>
             ))}
           </div>
@@ -156,17 +156,7 @@ export default function RoofingPage() {
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{data.quizHeading}</h2>
           <p className="mt-3 text-muted-foreground">Five quick questions about your work history. Your answers stay on this page — nothing is sent anywhere.</p>
           <div className="mt-10 rounded-xl border border-border bg-card p-7 shadow-card sm:p-10">
-            <div className="text-center">
-              <span className="inline-flex size-14 items-center justify-center rounded-full bg-accent-gradient text-accent-foreground"><CheckCircle2 className="size-7" /></span>
-              <h3 className="mt-5 text-2xl font-bold">Strong readiness</h3>
-              <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Your experience and evidence look close to portfolio-ready. A free skills audit can confirm which qualification units you already meet and what gaps remain.</p>
-              <p className="mx-auto mt-4 max-w-xl text-xs text-muted-foreground">This is an indicative self-assessment only, not a formal RPL outcome. Formal assessment is conducted by an accredited independent RTO.</p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <Button variant="hero" size="lg" asChild><Link href="/contact">Book my free skills audit<ArrowRight /></Link></Button>
-                <Button variant="outline" size="lg" asChild><a href={PHONE_HREF}>Call {PHONE}</a></Button>
-                <Button variant="ghost" size="lg">Start again</Button>
-              </div>
-            </div>
+            <TradeEligibilityQuiz questions={data.quizQuestions} />
           </div>
           <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><span className="size-3.5 text-accent">⚡</span>Takes about 60 seconds. No email required to see your result.</p>
         </div>

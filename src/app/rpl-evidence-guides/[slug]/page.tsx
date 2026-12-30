@@ -281,16 +281,12 @@ export default async function RplGuideDetailPage({
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
               href={QUIZ_HREF}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex h-12 items-center rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Take the skills check <ArrowRight className="ml-2 size-4" />
             </a>
             <a
               href={BOOKING_HREF}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex h-12 items-center rounded-lg border border-border bg-card px-6 text-sm font-semibold transition-colors hover:border-accent"
             >
               {BOOKING_LABEL}

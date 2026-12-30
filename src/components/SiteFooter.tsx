@@ -29,7 +29,7 @@ const industries = [
 const serviceLinks = [
   { label: "RPL Portfolio Preparation", to: "/resources" },
   { label: "RPL Evidence Guides", to: "/rpl-evidence-guides" },
-  { label: "Licensing Service", to: "/industries" },
+  { label: "Licensing Service", to: "/resources#licence-forms" },
   { label: "Skills Assessment", to: "/resources#migration-forms" },
 ];
 
@@ -39,7 +39,6 @@ const companyLinks = [
   { label: "Blogs", to: "/blog" },
   { label: "Careers", to: "/careers" },
   { label: "Contact Us", to: "/contact" },
-  { label: "FAQs", to: "/contact" },
 ];
 
 const legalLinks = [
@@ -175,7 +174,7 @@ export function SiteFooter() {
               <Facebook className="size-4" />
             </a>
             <a
-              href="http://www.youtube.com/@SkillsConnect-AU"
+              href="https://www.youtube.com/@SkillsConnect-AU"
               target="_blank"
               rel="noreferrer"
               aria-label="Skills Connect on YouTube"
@@ -213,7 +212,7 @@ export function SiteFooter() {
           <ul className="space-y-2.5">
             {industries.map((industry) => (
               <li key={industry}>
-                 <FooterLink href="/industries">{industry}</FooterLink>
+                 <FooterLink href={`/industries?industry=${encodeURIComponent(industry)}`}>{industry}</FooterLink>
               </li>
             ))}
           </ul>

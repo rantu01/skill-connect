@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search, FolderOpen, Upload, Award } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
@@ -212,7 +212,7 @@ export default function HomePage() {
                 </Link>
               </Button>
               <Button variant="heroOutline" size="xl" asChild>
-                <a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a>
+                <a href={BOOKING_HREF}>{BOOKING_LABEL}</a>
               </Button>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-primary-foreground/70 animate-hero" style={{ "--hero-delay": "380ms" } as CSSProperties}>
@@ -354,26 +354,26 @@ export default function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                icon: "Search",
+                Icon: Search,
                 title: "Skills audit",
                 body: "We review your work history, qualifications and tax records to identify which units you may already satisfy.",
               },
               {
-                icon: "FolderOpen",
+                Icon: FolderOpen,
                 title: "Evidence collection",
                 body: "Gather site photos, job logs, contracts, references and certificates that prove your competence.",
               },
               {
-                icon: "Upload",
+                Icon: Upload,
                 title: "Portfolio submission",
                 body: "We structure your evidence into a decision-ready portfolio and submit it to an independent RTO for assessment.",
               },
               {
-                icon: "Award",
+                Icon: Award,
                 title: "Recognition outcome",
                 body: "The RTO issues credit for what you already know, so you can move toward licensing or a skills assessment.",
               },
-            ].map(({ icon: Icon, title, body }, i) => (
+            ].map(({ Icon, title, body }, i) => (
               <div
                 key={title}
                 data-reveal
@@ -381,7 +381,7 @@ export default function HomePage() {
                 className="reveal group rounded-xl border border-border bg-card hover:border-accent/60 p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <span className="inline-flex size-10 items-center justify-center rounded-lg icon-pop bg-accent-gradient text-accent-foreground transition-transform duration-300 group-hover:scale-110">
-                  <IconComponent name={iconMap[Icon] ?? Icon} />
+                  <Icon className="size-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{body}</p>
@@ -498,7 +498,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 reveal" data-reveal style={{ "--reveal-delay": "160ms" } as CSSProperties}>
             <Button variant="hero" size="xl" asChild>
-              <a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a>
+              <a href={BOOKING_HREF}>{BOOKING_LABEL}</a>
             </Button>
             <Button variant="heroOutline" size="xl" asChild>
               <Link href="/skills-check">

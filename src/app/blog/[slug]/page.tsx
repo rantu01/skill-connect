@@ -74,8 +74,6 @@ export default async function BlogDetailPage({
             </Link>
             <a
               href={BOOKING_HREF}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {BOOKING_LABEL} <ArrowRight className="ml-2 size-4" />

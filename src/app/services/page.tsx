@@ -110,7 +110,7 @@ export default function ServicesPage() {
           <h2 className="text-3xl font-bold sm:text-4xl">Find out what your experience is already worth</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">A free skills audit maps your work history against qualification units, so you know exactly which evidence you already have and what is missing.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button variant="hero" size="xl" asChild><a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a></Button>
+            <Button variant="hero" size="xl" asChild><a href={BOOKING_HREF}>{BOOKING_LABEL}</a></Button>
             <Button variant="outline" size="xl" asChild><Link href="/industries">Browse industries</Link></Button>
           </div>
         </div>

@@ -28,7 +28,7 @@ type SiteHeaderProps = {
 export function SiteHeader({
   ctaHref = BOOKING_HREF,
   ctaLabel = BOOKING_LABEL,
-  ctaExternal = true,
+  ctaExternal = false,
 }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
