@@ -106,6 +106,8 @@ const STANDARD_FAQS = [
 ];
 
 function buildTradeContent(seed: TradeSeed): TradeContent {
+  const isCommunity = ["disability-support", "individual-support", "ageing-support", "community-services", "health-services-assistance", "allied-health-assistance", "counselling", "remedial-massage", "occupational-therapy-assistance"].includes(seed.slug);
+  
   return {
     slug: seed.slug,
     audience: seed.audience,
@@ -130,16 +132,17 @@ function buildTradeContent(seed: TradeSeed): TradeContent {
       },
       {
         id: "licence",
-        label: "Licence",
-        icon: "HardHat",
-        heading: `Licensing for ${seed.tradeLabel}`,
-        intro:
-          "Where a licence or registration applies, the qualification is usually the prerequisite the authority looks for first.",
+        label: isCommunity ? "Registration" : "Licence",
+        icon: isCommunity ? "BadgeCheck" : "HardHat",
+        heading: isCommunity ? `Professional registration for ${seed.tradeLabel}` : `Licensing for ${seed.tradeLabel}`,
+        intro: isCommunity
+          ? "Where professional registration applies, the qualification is the prerequisite the registering body looks for first (e.g., ACWA, NDIS worker screening, AHPRA)."
+          : "Where a licence or registration applies, the qualification is usually the prerequisite the authority looks for first.",
         points: [
-          { title: "Authority requirements", body: "Each state or industry body sets its own criteria we help you meet." },
+          { title: "Authority requirements", body: isCommunity ? "Each professional body sets its own criteria we help you meet." : "Each state or industry body sets its own criteria we help you meet." },
           { title: "Paperwork guidance", body: "We guide you through the documents each authority expects." },
         ],
-        cta: "Book a licensing consult",
+        cta: isCommunity ? "Book a registration consult" : "Book a licensing consult",
       },
       {
         id: "migration",
@@ -154,11 +157,17 @@ function buildTradeContent(seed: TradeSeed): TradeContent {
         cta: "Start migration assessment",
       },
     ],
-    costOfInaction: [
-      { icon: "TrendingUp", staying: "Stuck at unqualified rates", certified: "Access to higher-paying qualified roles" },
-      { icon: "Briefcase", staying: "Cannot work independently", certified: "Run your own jobs or business" },
-      { icon: "Award", staying: "No formal qualification on record", certified: seed.qualifications[0]?.name ?? "Nationally recognised qualification" },
-    ],
+    costOfInaction: isCommunity
+      ? [
+          { icon: "TrendingUp", staying: "Limited to unqualified support rates", certified: "Access to senior and specialist roles" },
+          { icon: "Briefcase", staying: "Cannot lead or coordinate", certified: "Team leader, coordinator or case manager roles" },
+          { icon: "Award", staying: "No formal qualification on record", certified: seed.qualifications[0]?.name ?? "Nationally recognised qualification" },
+        ]
+      : [
+          { icon: "TrendingUp", staying: "Stuck at unqualified rates", certified: "Access to higher-paying qualified roles" },
+          { icon: "Briefcase", staying: "Cannot work independently", certified: "Run your own jobs or business" },
+          { icon: "Award", staying: "No formal qualification on record", certified: seed.qualifications[0]?.name ?? "Nationally recognised qualification" },
+        ],
     quizHeading: `Check your ${seed.tradeLabel} RPL eligibility`,
     quizQuestions: STANDARD_QUIZ,
     faqHeading: seed.faqHeading,

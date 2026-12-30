@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar, Mail, MapPin, Phone } from "lucide-react";
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useState, useEffect, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,11 @@ function ContactPageContent() {
   const roleParam = searchParams.get("role") ?? "";
   const roleTitle = CAREER_ROLES[roleParam] ?? "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // Clear success/error state when navigating to plain /contact (no role) or changing role
+  useEffect(() => {
+    setStatus((prev) => (prev === "idle" ? "idle" : "idle"));
+  }, [roleTitle]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

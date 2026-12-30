@@ -128,7 +128,7 @@ const tools = [
     icon: "Globe2",
     title: "Skills assessment Document checklist",
     body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.",
-    cta: "Download the guide",
+    cta: "View migration forms",
     href: "/resources#migration-forms",
   },
 ];
@@ -207,7 +207,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3 animate-hero" style={{ "--hero-delay": "280ms" } as CSSProperties}>
               <Button variant="hero" size="xl" asChild>
                 <Link href="/skills-check">
-                  Take the 2-minute eligibility quiz
+                  Take the 60-second eligibility quiz
                   <ArrowRight />
                 </Link>
               </Button>

@@ -18,7 +18,7 @@ const resources = [
   { icon: ClipboardList, title: "RPL Readiness Guide", body: "A quick self-check on experience years, tax and pay records and on-site photo availability, to help you gauge your portfolio readiness for a qualification.", cta: "Read the RPL readiness guide", href: "/rpl-readiness" },
   { icon: PlaneTakeoff, title: "Visa Readiness Guide", body: "A quick self-check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.", cta: "Read the visa readiness guide", href: "/visa-readiness" },
   { icon: FileCheck2, title: "Trade-specific RPL evidence checklists", body: "Downloadable guides such as the Carpentry Evidence Vault Checklist and the Community Services Duty-Mapping Guide.", cta: "Get a checklist", href: "#rpl-evidence-guides" },
-  { icon: Globe2, title: "Skills assessment Document checklist", body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.", cta: "Download the guide", href: "#migration-forms" },
+  { icon: Globe2, title: "Skills assessment Document checklist", body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.", cta: "View migration forms", href: "#migration-forms" },
 ];
 
 export default function ResourcesPage() {

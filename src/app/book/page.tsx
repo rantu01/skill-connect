@@ -19,7 +19,7 @@ export default function BookPage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">Book online</span>
           <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl">Book your free skills audit</h1>
           <p className="mt-6 max-w-2xl text-lg text-primary-foreground/80">
-            Choose a time that suits you. The calendar shows only times the consultant has available, and your confirmed booking is saved directly into the calendar.
+            Choose a time that suits you. The calendar shows only times the consultant has available, and your confirmed booking is saved directly into the calendar. 30-min consultation.
           </p>
         </div>
       </section>

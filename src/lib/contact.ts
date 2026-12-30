@@ -1,5 +1,5 @@
 export const PHONE = "0488 289 005";
-export const PHONE_HREF = "tel:0488289005";
+export const PHONE_HREF = "tel:+61488289005";
 export const PHONE_ALT = "0468 289 005";
 export const PHONE_ALT_HREF = "tel:0468289005";
 export const EMAIL = "admin@skillsconnect.au";

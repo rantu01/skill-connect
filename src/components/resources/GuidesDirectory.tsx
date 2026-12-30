@@ -195,7 +195,7 @@ export function GuidesDirectory({
       </div>
 
       <p className="mt-6 text-sm text-muted-foreground" role="status">
-        Showing {filtered.length} of {RPL_GUIDES.length} guides
+        Showing {filtered.length} of {RPL_GUIDES.length} guide{filtered.length === 1 ? "" : "s"}
         {(industry !== "All" || category !== "All" || query.trim() || savedOnly) && (
           <>
             {" "}
