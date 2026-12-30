@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Wrench, XCircle } from "lucide-react";
+﻿import { ArrowRight, CheckCircle2, Wrench, XCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -54,6 +54,10 @@ const data = {
     { q: "Can I do RPL if I have no formal training?", a: "Yes. RPL is designed for experienced workers." },
     { q: "Will I need to study anything?", a: "You may need to complete a small number of remaining units." },
   ],
+};
+
+export const metadata = {
+  title: "Wall & Floor Tiling | Skills Connect",
 };
 
 export default function WallFloorTilingPage() {
@@ -158,7 +162,7 @@ export default function WallFloorTilingPage() {
           <div className="mt-10 rounded-xl border border-border bg-card p-7 shadow-card sm:p-10">
             <TradeEligibilityQuiz questions={data.quizQuestions} />
           </div>
-          <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><span className="size-3.5 text-accent">⚡</span>Takes about 60 seconds. No email required to see your result.</p>
+          <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><span className="size-3.5 text-accent">âš¡</span>Takes about 60 seconds. No email required to see your result.</p>
         </div>
       </section>
 

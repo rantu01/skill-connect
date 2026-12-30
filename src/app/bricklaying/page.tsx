@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, MessageCircle, Phone, Wrench, XCircle, Zap } from "lucide-react";
+﻿import { ArrowRight, CheckCircle2, MessageCircle, Phone, Wrench, XCircle, Zap } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -28,6 +28,10 @@ type TradeContent = {
   quizQuestions: { question: string; options: { label: string; score: number }[] }[];
   faqHeading: string;
   faqs: { q: string; a: string }[];
+};
+
+export const metadata = {
+  title: "Bricklaying | Skills Connect",
 };
 
 const bricklayingData: TradeContent = {

@@ -27,7 +27,7 @@ const industries = [
 ];
 
 const serviceLinks = [
-  { label: "RPL Portfolio Preparation", to: "/resources" },
+  { label: "RPL Portfolio Preparation", to: "/resources#rpl-evidence-guides" },
   { label: "RPL Evidence Guides", to: "/rpl-evidence-guides" },
   { label: "Licensing Service", to: "/resources#licence-forms" },
   { label: "Skills Assessment", to: "/resources#migration-forms" },

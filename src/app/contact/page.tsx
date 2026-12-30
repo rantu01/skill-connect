@@ -1,7 +1,8 @@
 "use client";
 
 import { Calendar, Mail, MapPin, Phone } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,7 +18,16 @@ import {
   PHONE_HREF,
 } from "@/lib/contact";
 
-export default function ContactPage() {
+const CAREER_ROLES: Record<string, string> = {
+  "rpl-assessors": "RPL Assessors",
+  "client-success": "Client Success",
+  operations: "Operations",
+};
+
+function ContactPageContent() {
+  const searchParams = useSearchParams();
+  const roleParam = searchParams.get("role") ?? "";
+  const roleTitle = CAREER_ROLES[roleParam] ?? "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -105,6 +115,12 @@ export default function ContactPage() {
             <div className="rounded-xl border border-border bg-card p-7 shadow-card">
               <h2 className="text-2xl font-bold">Request a callback</h2>
               <p className="mt-2 text-sm text-muted-foreground">Fill in your details and a consultant will call you back. Fields marked with * are required.</p>
+              {roleTitle && (
+                <div className="mt-4 rounded-lg border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
+                  <span className="font-semibold text-foreground">Applying for: </span>
+                  <span className="text-muted-foreground">{roleTitle}</span>
+                </div>
+              )}
               <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
@@ -132,7 +148,14 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="message" className="text-sm font-medium">Message</label>
-                  <textarea id="message" name="message" rows={4} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring" />
+                  <textarea
+                    key={roleTitle || "no-role"}
+                    id="message"
+                    name="message"
+                    rows={4}
+                    defaultValue={roleTitle ? `I am applying for the ${roleTitle} role at Skills Connect.` : ""}
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+                  />
                 </div>
                 <Button type="submit" variant="hero" className="w-full sm:w-auto" disabled={status === "sending"}>
                   {status === "sending" ? "Sending…" : "Request callback"}
@@ -147,5 +170,13 @@ export default function ContactPage() {
 
       <SiteFooter />
     </div>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <ContactPageContent />
+    </Suspense>
   );
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
 
@@ -30,6 +30,9 @@ export default async function BlogDetailPage({
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) notFound();
+
+  // Related articles: use existing posts only (no category field exists, so latest/other posts).
+  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
     <div className="min-h-screen bg-background">
@@ -79,6 +82,32 @@ export default async function BlogDetailPage({
               {BOOKING_LABEL} <ArrowRight className="ml-2 size-4" />
             </a>
           </div>
+
+          {related.length > 0 && (
+            <div className="mt-16 border-t border-border pt-10">
+              <h2 className="text-2xl font-bold">Related articles</h2>
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                {related.map((item) => (
+                  <article key={item.slug} className="rounded-xl border border-border bg-card p-7 shadow-card">
+                    <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                      <Calendar className="size-4" />
+                      <span>{item.date}</span>
+                      <User className="size-4" />
+                      <span>Skills Connect</span>
+                    </div>
+                    <h3 className="mt-4 text-xl font-bold">{item.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{item.excerpt}</p>
+                    <Link
+                      href={`/blog/${item.slug}`}
+                      className="mt-5 inline-flex items-center text-sm font-semibold text-accent hover:underline"
+                    >
+                      Read more <ArrowRight className="ml-1 size-4" />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

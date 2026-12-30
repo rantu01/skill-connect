@@ -130,18 +130,6 @@ export function GuidesDirectory({
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <select
-            value={industry}
-            onChange={(e) => update({ industry: e.target.value })}
-            aria-label="Filter by industry"
-            className="h-11 rounded-lg border border-border bg-card px-4 text-sm shadow-card outline-none focus:border-accent"
-          >
-            {industries.map((i) => (
-              <option key={i} value={i}>
-                {i === "All" ? "All industries" : i}
-              </option>
-            ))}
-          </select>
-          <select
             value={sort}
             onChange={(e) => update({ sort: e.target.value as GuideSort })}
             aria-label="Sort guides"
@@ -156,9 +144,21 @@ export function GuidesDirectory({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2" aria-label="Industry filters">
-        {industries.map((i) => {
-          const count = i === "All" ? RPL_GUIDES.length : countGuidesByBroadIndustry(i);
+      <div className="mt-5 flex flex-wrap gap-2" aria-label="Guide filters">
+        <button
+          type="button"
+          onClick={() => update({ industry: "All" })}
+          aria-pressed={industry === "All"}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+            industry === "All"
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
+          }`}
+        >
+          All guides ({RPL_GUIDES.length})
+        </button>
+        {RPL_BROAD_INDUSTRIES.map((i) => {
+          const count = countGuidesByBroadIndustry(i);
           const active = industry === i;
           return (
             <button
@@ -172,33 +172,13 @@ export function GuidesDirectory({
                   : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
               }`}
             >
-              {i === "All" ? "All industries" : i} ({count})
+              {i} ({count})
             </button>
           );
         })}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2" aria-label="Category filters">
-        {categories.map((c) => {
-          const count =
-            c === "All" ? RPL_GUIDES.length : RPL_GUIDES.filter((g) => g.category === c).length;
-          const active = category === c;
-          return (
-            <button
-              key={c}
-              type="button"
-              onClick={() => update({ category: c })}
-              aria-pressed={active}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                active
-                  ? "border-accent bg-accent/15 text-foreground"
-                  : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
-              }`}
-            >
-              {c === "All" ? "All guides" : c} ({count})
-            </button>
-          );
-        })}
+      <div className="mt-3 flex flex-wrap gap-2" aria-label="Saved filter">
         <button
           type="button"
           onClick={() => setSavedOnly((v) => !v)}

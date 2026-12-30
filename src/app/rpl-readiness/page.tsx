@@ -7,9 +7,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { BOOKING_HREF, BOOKING_LABEL } from "@/lib/contact";
 
 export const metadata = {
-  title: "RPL Readiness Quiz | Skills Connect",
+  title: "RPL Readiness Guide | Skills Connect",
   description:
-    "A 2-minute check on experience years, tax and pay records and on-site photo availability, giving you an instant Portfolio Readiness Score for a qualification.",
+    "A quick self-check on experience years, tax and pay records and on-site photo availability, to help you gauge your portfolio readiness for a qualification.",
 };
 
 const keyAreas = [
@@ -49,11 +49,11 @@ export default function RplReadinessPage() {
         <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
           <p className="section-eyebrow">Readiness guide</p>
           <h1 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-5xl">
-            RPL Readiness Quiz
+            RPL Readiness Guide
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-primary-foreground/80">
-            A 2-minute check on experience years, tax and pay records and on-site photo
-            availability, giving you an instant Portfolio Readiness Score for a qualification.
+            A quick self-check on experience years, tax and pay records and on-site photo
+            availability, to help you gauge your portfolio readiness for a qualification.
           </p>
         </div>
       </section>

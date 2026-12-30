@@ -1,10 +1,14 @@
-import { ArrowRight, Calendar, User } from "lucide-react";
+﻿import { ArrowRight, Calendar, User } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+
+export const metadata = {
+  title: "Blog | Skills Connect",
+};
 
 const posts = BLOG_POSTS;
 
