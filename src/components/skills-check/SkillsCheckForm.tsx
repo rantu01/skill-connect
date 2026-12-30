@@ -246,7 +246,7 @@ export function SkillsCheckForm() {
             <Link href="/rpl-evidence-guides">Browse RPL evidence guides <ArrowRight className="size-4" /></Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
-            <a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a>
+            <a href={BOOKING_HREF}>{BOOKING_LABEL}</a>
           </Button>
         </div>
       </div>

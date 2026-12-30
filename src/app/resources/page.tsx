@@ -89,7 +89,7 @@ export default function ResourcesPage() {
           <h2 className="text-3xl font-bold sm:text-4xl">Need help using these resources?</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">Book a free skills audit and we'll walk you through the evidence you need for your specific qualification or outcome.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button variant="hero" size="xl" asChild><a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a></Button>
+            <Button variant="hero" size="xl" asChild><a href={BOOKING_HREF}>{BOOKING_LABEL}</a></Button>
             <Button variant="outline" size="xl" asChild><Link href="/contact">Contact us</Link></Button>
           </div>
         </div>

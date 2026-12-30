@@ -1,4 +1,4 @@
-const EMAIL = "enquires@skillsconnect.au";
+const EMAIL = "enquiries@skillsconnect.au";
 
 export async function sendContactEmail(data: { name: string; email: string; phone: string; trade: string; message: string }) {
   if (process.env.NODE_ENV === "development") {

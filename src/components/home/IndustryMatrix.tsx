@@ -532,6 +532,48 @@ const gateLabel: Record<Gate, string> = {
   Assessment: "Skills assessment pathway",
 };
 
+// Rows whose qualification matches a trade content slug exactly.
+const EXACT_MATCH_CTAS: Record<string, string> = {
+  "Boilermaker / welder": "/fabrication-trade",
+  "Experienced cabinetmaker / joiner": "/cabinet-making",
+  "Glazier / glass installer": "/glass-and-glazing",
+  "Assistant real estate agent": "/real-estate-practice",
+  "Agency principal / licensed property manager": "/property-agency-management",
+  "Senior salon stylist (unqualified)": "/hairdressing",
+  "Beauty therapist": "/beauty-therapy",
+  "Cook with years of kitchen experience": "/commercial-cookery",
+  "Chef de partie / kitchen lead": "/kitchen-management",
+  "Baker / pastry cook": "/baking",
+  "Aged care assistant": "/individual-support",
+  "Disability support worker": "/disability-support",
+  "Support worker / community lead": "/community-services",
+  "Health services assistant / ward assistant": "/health-services-assistance",
+};
+
+// Maps the homepage sector categories to the broad industry filter values
+// used by the RPL evidence guides directory.
+const CATEGORY_INDUSTRIES: Record<string, string> = {
+  "Building & Construction": "Building & Construction",
+  "Automotive": "Automotive",
+  "Engineering & Manufacturing": "Engineering & Manufacturing",
+  "Furnishing & Cabinetmaking": "Furnishing & Cabinetmaking",
+  "Property Services": "Property Services",
+  "Hairdressing & Beauty": "Hairdressing & Beauty",
+  "Hospitality & Commercial Cookery": "Hospitality & Commercial Cookery",
+  "Community & Health": "Community Services",
+};
+
+function rowCta(r: Row): { href: string; label: string } {
+  if (r.link) return { href: r.link, label: "Open the trade page" };
+  const exact = EXACT_MATCH_CTAS[r.role];
+  if (exact) return { href: exact, label: "Open the trade page" };
+  const industry = CATEGORY_INDUSTRIES[r.category];
+  if (industry) {
+    return { href: `/rpl-evidence-guides?industry=${encodeURIComponent(industry)}`, label: "View evidence guides" };
+  }
+  return { href: "/rpl-evidence-guides", label: "View evidence guides" };
+}
+
 export function IndustryMatrix() {
   const [pathway, setPathway] = useState<PathwayId | null>(null);
   const [sector, setSector] = useState<Category | null>(null);
@@ -646,15 +688,13 @@ export function IndustryMatrix() {
                       <dd className="text-muted-foreground">{r.outcome}</dd>
                     </div>
                   </dl>
-                  {r.link && (
-                     <Link
-                       href={r.link}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
-                    >
-                      Open the trade page
-                      <ArrowRight className="size-4" />
-                    </Link>
-                  )}
+                  <Link
+                    href={rowCta(r).href}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+                  >
+                    {rowCta(r).label}
+                    <ArrowRight className="size-4" />
+                  </Link>
                 </article>
               ))}
             </div>

@@ -93,7 +93,7 @@ export function GuidePdfButtons({ input }: { input: GuidePdfInput }) {
         {previewUrl && (
           <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
             <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3">
-              <p className="text-sm font-semibold">PDF preview</p>
+              <p className="text-sm font-semibold text-foreground">PDF preview</p>
               <p className="text-xs text-muted-foreground">
                 Exactly what downloads — scroll inside the panel to read every page.
               </p>
