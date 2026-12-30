@@ -1,3 +1,4 @@
+import { EMAIL, PHONE } from "@/lib/contact";
 import type { GuideDetails } from "@/lib/rpl-guide-details";
 import type { RplGuide } from "@/lib/rpl-guides";
 
@@ -243,7 +244,7 @@ export async function buildGuidePdf(input: GuidePdfInput): Promise<JsPdf> {
   para(
     "Skills Connect prepares and reviews your evidence. Assessment and certification are carried out by an independent registered training organisation or assessing authority."
   );
-  para("Call 0488 289 005  |  enquiries@skillsconnect.au  |  skillsconnect.au");
+  para(`Call ${PHONE}  |  ${EMAIL}  |  skillsconnect.au`);
 
   const pages = doc.getNumberOfPages();
   for (let p = 1; p <= pages; p++) {
