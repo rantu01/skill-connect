@@ -13,6 +13,8 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { BOOKING_HREF, BOOKING_LABEL } from "@/lib/contact";
+import { newEventId } from "@/lib/meta-pixel";
+import { trackMetaLead } from "@/lib/meta-track";
 import {
   NOT_SURE_YET,
   SKILLS_CHECK_ACCEPTED_UPLOADS,
@@ -212,6 +214,34 @@ export function SkillsCheckForm() {
         setSubmitError(data.error || "Something went wrong. Please try again.");
         return;
       }
+      const leadEventId = newEventId();
+      const registrationEventId = newEventId();
+      const metaUserData = {
+        email: email.trim(),
+        phone: phone.trim(),
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+      };
+
+      trackMetaLead({
+        eventName: "Lead",
+        eventId: leadEventId,
+        params: {
+          content_name: "Skills check",
+          content_category: "skills-check",
+        },
+        userData: metaUserData,
+      });
+      trackMetaLead({
+        eventName: "CompleteRegistration",
+        eventId: registrationEventId,
+        params: {
+          content_name: "Skills check",
+          content_category: "skills-check",
+          status: "submitted",
+        },
+        userData: metaUserData,
+      });
       setDone(true);
     } catch {
       setSubmitError("Something went wrong. Please check your connection and try again.");

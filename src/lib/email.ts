@@ -1,4 +1,6 @@
-const EMAIL = "enquiries@skillsconnect.au";
+import { EMAIL } from "@/lib/contact";
+
+const FROM = `Skills Connect <${EMAIL}>`;
 
 export async function sendContactEmail(data: { name: string; email: string; phone: string; trade: string; message: string }) {
   if (process.env.NODE_ENV === "development") {
@@ -12,7 +14,7 @@ export async function sendContactEmail(data: { name: string; email: string; phon
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Skills Connect <enquiries@skillsconnect.au>",
+      from: FROM,
       to: EMAIL,
       subject: `New RPL enquiry — ${data.trade}`,
       reply_to: data.email,
@@ -34,7 +36,7 @@ export async function sendContactConfirmation(toEmail: string) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Skills Connect <enquiries@skillsconnect.au>",
+      from: FROM,
       to: toEmail,
       subject: "Thanks for your enquiry",
       html: "<p>Thanks for contacting Skills Connect. We&apos;ll review your enquiry and get back to you soon.</p>",
@@ -80,7 +82,7 @@ export async function sendSkillsCheckEmail(data: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Skills Connect <enquiries@skillsconnect.au>",
+      from: FROM,
       to: EMAIL,
       subject: `New 60-second skills check — ${data.qualification}`,
       reply_to: data.email,
@@ -107,7 +109,7 @@ export async function sendSkillsCheckConfirmation(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Skills Connect <enquiries@skillsconnect.au>",
+      from: FROM,
       to: toEmail,
       subject: "Thanks for completing your free skills check",
       html: `<p>Hi ${firstName},</p><p>Thanks for completing your free 60-second skills check for <strong>${qualification}</strong>.</p><p>A Skills Connect consultant will be in touch shortly.</p>`,

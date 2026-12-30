@@ -17,6 +17,8 @@ import {
   PHONE,
   PHONE_HREF,
 } from "@/lib/contact";
+import { trackMetaEvent } from "@/lib/meta-pixel";
+import { trackMetaLead } from "@/lib/meta-track";
 
 const CAREER_ROLES: Record<string, string> = {
   "rpl-assessors": "RPL Assessors",
@@ -51,6 +53,17 @@ function ContactPageContent() {
       });
       if (res.ok) {
         setStatus("sent");
+        trackMetaLead({
+          eventName: "Lead",
+          params: {
+            content_name: roleTitle ? `Career application: ${roleTitle}` : "Callback request",
+            content_category: roleTitle ? "careers" : "contact",
+          },
+          userData: {
+            email: payload.email,
+            phone: payload.phone,
+          },
+        });
         form.reset();
         return;
       }
@@ -91,7 +104,7 @@ function ContactPageContent() {
                 <div>
                   <h3 className="font-semibold">Phone</h3>
                   <p className="mt-1 text-sm text-muted-foreground">Call us for a free skills audit or to discuss your pathway.</p>
-                  <a href={PHONE_HREF} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{PHONE}</a>
+                  <a href={PHONE_HREF} onClick={() => trackMetaEvent("Contact", { contact_channel: "phone" })} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{PHONE}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-card">
@@ -99,7 +112,7 @@ function ContactPageContent() {
                 <div>
                   <h3 className="font-semibold">Email</h3>
                   <p className="mt-1 text-sm text-muted-foreground">Send your enquiry and we'll reply within one business day.</p>
-                  <a href={EMAIL_HREF} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{EMAIL}</a>
+                  <a href={EMAIL_HREF} onClick={() => trackMetaEvent("Contact", { contact_channel: "email" })} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{EMAIL}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-card">

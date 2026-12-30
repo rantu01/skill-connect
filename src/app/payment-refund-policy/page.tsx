@@ -1,9 +1,18 @@
-﻿import { SiteFooter } from "@/components/SiteFooter";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { EMAIL, EMAIL_HREF } from "@/lib/contact";
 
 export const metadata = {
   title: "Payment & Refund Policy | Skills Connect",
 };
+
+const refundPoints = [
+  "Full payment of fees is required to initiate the RPL application process.",
+  "Deposits are accepted but do not guarantee initiation of the process.",
+  "Refunds are available within a 10-day cooling-off period or if the applicant is deemed ineligible by the RTO.",
+  "Fees are non-refundable after the cooling-off period or if documentation is not provided within three months.",
+  "Refunds will be processed within 20 calendar days of receiving a written request.",
+];
 
 export default function RefundPage() {
   return (
@@ -20,9 +29,22 @@ export default function RefundPage() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-6">
           <div className="rounded-xl border border-border bg-card p-8 shadow-card">
-            <p className="text-sm text-muted-foreground">Last updated: 1 January 2026</p>
-            <p className="mt-6 text-sm text-muted-foreground">Payments are processed by our third-party payment provider. Refunds are handled according to the provider's policy.</p>
-            <p className="mt-4 text-sm text-muted-foreground">For refund requests, contact us with your transaction details.</p>
+            <div className="mt-8">
+              <h2 className="text-base font-semibold text-foreground">Payment and Refund Policy</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                {refundPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8">
+              <h2 className="text-base font-semibold text-foreground">Contact Information</h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                For any inquiries, please contact: Skills Connect Consulting, Email:{" "}
+                <a href={EMAIL_HREF} className="font-semibold text-accent hover:underline">{EMAIL}</a>
+              </p>
+            </div>
           </div>
         </div>
       </section>
