@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Archivo, Barlow } from "next/font/google";
 import "./globals.css";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
+import { MetaPixel } from "@/components/MetaPixel";
+import { MetaViewContent } from "@/components/MetaViewContent";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 const archivo = Archivo({
@@ -29,6 +32,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${archivo.variable} ${barlow.variable} font-body`}>
+        <GoogleTagManager />
+        <MetaPixel />
+        <MetaViewContent />
         {children}
         <ScrollReveal />
       </body>

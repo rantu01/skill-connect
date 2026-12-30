@@ -162,7 +162,7 @@ export default function WaterproofingPage() {
           <div className="mt-10 rounded-xl border border-border bg-card p-7 shadow-card sm:p-10">
             <TradeEligibilityQuiz questions={data.quizQuestions} />
           </div>
-          <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><span className="size-3.5 text-accent">âš¡</span>Takes about 60 seconds. No email required to see your result.</p>
+          <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><span className="size-3.5 text-accent">⚡</span>Takes about 60 seconds. No email required to see your result.</p>
         </div>
       </section>
 
