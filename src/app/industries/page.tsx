@@ -1,16 +1,30 @@
+﻿import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { CheckCircle2 } from "lucide-react";
+import { RPL_BROAD_INDUSTRIES, countGuidesByBroadIndustry } from "@/lib/rpl-guides";
 
-export default function IndustriesPage() {
-  const industries = [
-    { name: "Construction", trades: 12, desc: "Residential and commercial construction trades." },
-    { name: "Engineering", trades: 8, desc: "Heavy equipment, diesel, and mechanical trades." },
-    { name: "Services", trades: 10, desc: "Personal and home services trades." },
-    { name: "Infrastructure", trades: 6, desc: "Civil and infrastructure trades." },
-    { name: "Utilities", trades: 5, desc: "Gas, electrical, and plumbing trades." },
-    { name: "Manufacturing", trades: 4, desc: "Production and manufacturing trades." },
-  ];
+export const metadata = {
+  title: "Industries | Skills Connect",
+};
+
+type SearchParams = {
+  industry?: string;
+};
+
+export default async function IndustriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const params = await searchParams;
+  const requested = typeof params.industry === "string" ? params.industry : "";
+  const knownIndustries = RPL_BROAD_INDUSTRIES as readonly string[];
+  // Unknown or missing values fall back to showing all industries.
+  const isKnownIndustry = knownIndustries.includes(requested);
+  const activeIndustry = isKnownIndustry ? requested : null;
+  const industries = activeIndustry ? [activeIndustry] : knownIndustries;
 
   return (
     <div className="min-h-screen bg-background">
@@ -26,21 +40,35 @@ export default function IndustriesPage() {
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
+          {activeIndustry && (
+            <p className="mb-8 text-sm text-muted-foreground">
+              Showing the {activeIndustry} guides.{" "}
+              <Link href="/industries" className="font-semibold text-accent hover:underline">
+                Show all industries
+              </Link>
+            </p>
+          )}
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {industries.map((ind) => (
-              <div key={ind.name} className="rounded-xl border border-border bg-card p-7 shadow-card">
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-lg bg-accent-gradient text-accent-foreground">
-                    <CheckCircle2 className="size-5" />
+            {industries.map((ind) => {
+              const count = countGuidesByBroadIndustry(ind);
+              return (
+                <Link
+                  key={ind}
+                  href={`/rpl-evidence-guides?industry=${encodeURIComponent(ind)}`}
+                  className="group rounded-xl border border-border bg-card p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-accent-gradient text-accent-foreground">
+                      <CheckCircle2 className="size-5" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">{ind}</p>
+                      <p className="text-xs text-muted-foreground">{count} guides available</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-semibold">{ind.name}</p>
-                    <p className="text-xs text-muted-foreground">{ind.trades} trades</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm text-muted-foreground">{ind.desc}</p>
-              </div>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

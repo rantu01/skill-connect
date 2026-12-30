@@ -1,4 +1,4 @@
-import { ClipboardList, FileCheck2, Globe2, PlaneTakeoff } from "lucide-react";
+﻿import { ClipboardList, FileCheck2, Globe2, PlaneTakeoff } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,13 @@ import { RplGuideDirectory } from "@/components/resources/RplGuideDirectory";
 import { BOOKING_HREF, BOOKING_LABEL, QUIZ_HREF } from "@/lib/contact";
 import { RPL_BROAD_INDUSTRIES, countGuidesByBroadIndustry } from "@/lib/rpl-guides";
 
+export const metadata = {
+  title: "Resources | Skills Connect",
+};
+
 const resources = [
-  { icon: ClipboardList, title: "RPL Readiness Quiz", body: "A 2-minute check on experience years, tax and pay records and on-site photo availability, giving you an instant Portfolio Readiness Score for a qualification.", cta: "Start the RPL quiz", href: "/rpl-readiness" },
-  { icon: PlaneTakeoff, title: "Skills Assessment for Visa Readiness Quiz", body: "The same 2-minute check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.", cta: "Check visa readiness", href: "/visa-readiness" },
+  { icon: ClipboardList, title: "RPL Readiness Guide", body: "A quick self-check on experience years, tax and pay records and on-site photo availability, to help you gauge your portfolio readiness for a qualification.", cta: "Read the RPL readiness guide", href: "/rpl-readiness" },
+  { icon: PlaneTakeoff, title: "Visa Readiness Guide", body: "A quick self-check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.", cta: "Read the visa readiness guide", href: "/visa-readiness" },
   { icon: FileCheck2, title: "Trade-specific RPL evidence checklists", body: "Downloadable guides such as the Carpentry Evidence Vault Checklist and the Community Services Duty-Mapping Guide.", cta: "Get a checklist", href: "#rpl-evidence-guides" },
   { icon: Globe2, title: "Skills assessment Document checklist", body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.", cta: "Download the guide", href: "#migration-forms" },
 ];
@@ -26,7 +30,7 @@ export default function ResourcesPage() {
         <div className="mx-auto max-w-6xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">Free tools</span>
           <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl">Prepare your RPL portfolio</h1>
-          <p className="mt-6 max-w-2xl text-lg text-primary-foreground/80">Download checklists, take the readiness quiz and use our guides to gather the right evidence before your independent RTO or assessing body review.</p>
+          <p className="mt-6 max-w-2xl text-lg text-primary-foreground/80">Download checklists, read the readiness guides and use our resources to gather the right evidence before your independent RTO or assessing body review.</p>
         </div>
       </section>
 
@@ -89,7 +93,7 @@ export default function ResourcesPage() {
           <h2 className="text-3xl font-bold sm:text-4xl">Need help using these resources?</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">Book a free skills audit and we'll walk you through the evidence you need for your specific qualification or outcome.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button variant="hero" size="xl" asChild><a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a></Button>
+            <Button variant="hero" size="xl" asChild><a href={BOOKING_HREF}>{BOOKING_LABEL}</a></Button>
             <Button variant="outline" size="xl" asChild><Link href="/contact">Contact us</Link></Button>
           </div>
         </div>

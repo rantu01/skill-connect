@@ -159,17 +159,18 @@ export const SKILLS_CHECK_STATES = [
 
 export const SKILLS_CHECK_FORMAL = ["Yes", "No"] as const;
 
+// No pre-selected answers; the user must make an explicit choice on every step.
 export const SKILLS_CHECK_DEFAULTS = {
-  years: "3 - 4 Years",
-  location: "Australia",
-  state: "VIC",
-  formal: "No",
+  years: "",
+  location: "",
+  state: "",
+  formal: "",
 } as const;
 
 export const SKILLS_CHECK_STEP_TITLES = ["Step1", "Step 2", "Step 3", "Step 4", "Step 5"] as const;
 
 export const SKILLS_CHECK_CONSENT_TEXT =
-  "I understand and accept the websites terms and conditions and privacy policy. I agree that Skills Connect may contact me about the services it provides.";
+  "I understand and accept the website terms and conditions and privacy policy. I agree that Skills Connect may contact me about the services it provides.";
 
 export const SKILLS_CHECK_MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 export const SKILLS_CHECK_ACCEPTED_UPLOADS = [".pdf", ".docx"] as const;

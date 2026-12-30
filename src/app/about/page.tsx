@@ -1,10 +1,14 @@
-import { ArrowRight, BadgeCheck, BriefcaseBusiness, Building2, Check, FileCheck2, Globe2, Handshake, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
+﻿import { ArrowRight, BadgeCheck, BriefcaseBusiness, Building2, Check, FileCheck2, Globe2, Handshake, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BOOKING_HREF, BOOKING_LABEL, QUIZ_HREF } from "@/lib/contact";
+
+export const metadata = {
+  title: "About Us | Skills Connect",
+};
 
 const services = [
   { icon: FileCheck2, title: "RPL portfolio preparation", body: "We gather, audit and organise site photos, job records, tax documents and employer references into a decision-ready evidence package for independent RTO evaluation." },
@@ -50,7 +54,7 @@ export default function AboutPage() {
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">We help experienced tradespeople, health professionals and skilled workers turn real-world evidence into clear pathways toward recognised qualifications, state licences and migration outcomes.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button variant="hero" size="xl" asChild><Link href="/industries">Check your pathway <ArrowRight /></Link></Button>
-                <Button variant="heroOutline" size="xl" asChild><a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a></Button>
+                <Button variant="heroOutline" size="xl" asChild><a href={BOOKING_HREF}>{BOOKING_LABEL}</a></Button>
               </div>
             </div>
           </div>
@@ -143,7 +147,7 @@ export default function AboutPage() {
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 lg:flex-row lg:items-center">
             <div><p className="text-sm font-semibold uppercase tracking-widest">Your experience is valuable</p><h2 className="mt-2 text-3xl font-bold sm:text-4xl">Let&apos;s make it official.</h2><p className="mt-3 max-w-2xl text-accent-foreground/75">Start with a free conversation about your experience, evidence and career goal.</p></div>
             <div className="flex flex-wrap gap-3">
-              <Button variant="default" size="xl" asChild><a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a></Button>
+              <Button variant="default" size="xl" asChild><a href={BOOKING_HREF}>{BOOKING_LABEL}</a></Button>
               <Button variant="outline" size="xl" asChild><a href="tel:0488289005">Call 0488 289 005</a></Button>
             </div>
           </div>

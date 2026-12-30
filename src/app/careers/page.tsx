@@ -1,6 +1,35 @@
+﻿import Link from "next/link";
+
+import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Briefcase, CheckCircle2, Users } from "lucide-react";
+
+export const metadata = {
+  title: "Careers | Skills Connect",
+};
+
+const roles = [
+  {
+    title: "RPL Assessors",
+    description: "Evaluate trade portfolios and guide candidates through the RPL process.",
+    icon: Briefcase,
+  },
+  {
+    title: "Client Success",
+    description: "Support candidates through the application and evidence collection journey.",
+    icon: Users,
+  },
+  {
+    title: "Operations",
+    description: "Keep the platform running smoothly for candidates and RTO partners.",
+    icon: CheckCircle2,
+  },
+];
+
+function roleSlug(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 
 export default function CareersPage() {
   return (
@@ -18,21 +47,16 @@ export default function CareersPage() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-8 md:grid-cols-3">
-            <div className="rounded-xl border border-border bg-card p-7 shadow-card">
-              <Briefcase className="size-8 text-accent" />
-              <h3 className="mt-4 text-xl font-bold">RPL Assessors</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Evaluate trade portfolios and guide candidates through the RPL process.</p>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-7 shadow-card">
-              <Users className="size-8 text-accent" />
-              <h3 className="mt-4 text-xl font-bold">Client Success</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Support candidates through the application and evidence collection journey.</p>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-7 shadow-card">
-              <CheckCircle2 className="size-8 text-accent" />
-              <h3 className="mt-4 text-xl font-bold">Operations</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Keep the platform running smoothly for candidates and RTO partners.</p>
-            </div>
+            {roles.map(({ title, description, icon: Icon }) => (
+              <div key={title} className="rounded-xl border border-border bg-card p-7 shadow-card">
+                <Icon className="size-8 text-accent" />
+                <h3 className="mt-4 text-xl font-bold">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+                <Button variant="hero" size="lg" className="mt-6" asChild>
+                  <Link href={`/contact?role=${encodeURIComponent(roleSlug(title))}`}>Apply</Link>
+                </Button>
+              </div>
+            ))}
           </div>
         </div>
       </section>

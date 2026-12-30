@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { Download, Eye, LoaderCircle, Printer, X } from "lucide-react";
@@ -66,7 +66,7 @@ export function GuidePdfButtons({ input }: { input: GuidePdfInput }) {
       <div className="flex flex-wrap gap-3 print:hidden">
         <Button variant="hero" size="lg" onClick={handleDownload} disabled={downloading}>
           {downloading ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}
-          {downloading ? "Preparing PDF…" : "Download this guide (PDF)"}
+          {downloading ? "Preparing..." : "Download this guide (PDF)"}
         </Button>
         <Button
           variant="outline"
@@ -76,7 +76,7 @@ export function GuidePdfButtons({ input }: { input: GuidePdfInput }) {
           aria-expanded={!!previewUrl}
         >
           {buildingPreview ? <LoaderCircle className="size-4 animate-spin" /> : <Eye className="size-4" />}
-          {buildingPreview ? "Building preview…" : previewUrl ? "Hide PDF preview" : "Preview the PDF"}
+          {buildingPreview ? "Preparing..." : previewUrl ? "Hide PDF preview" : "Preview the PDF"}
         </Button>
         <Button variant="outline" size="lg" onClick={() => window.print()}>
           <Printer className="size-4" /> Print
@@ -93,7 +93,7 @@ export function GuidePdfButtons({ input }: { input: GuidePdfInput }) {
         {previewUrl && (
           <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
             <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3">
-              <p className="text-sm font-semibold">PDF preview</p>
+              <p className="text-sm font-semibold text-foreground">PDF preview</p>
               <p className="text-xs text-muted-foreground">
                 Exactly what downloads — scroll inside the panel to read every page.
               </p>
@@ -146,7 +146,8 @@ export function GuideDownloadButton({ input }: { input: GuidePdfInput }) {
       className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline disabled:cursor-wait disabled:opacity-70"
     >
       {downloading ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}
-      {downloading ? "Preparing…" : "Download PDF"}
+      {downloading ? "Preparing..." : "Download PDF"}
     </button>
   );
 }
+

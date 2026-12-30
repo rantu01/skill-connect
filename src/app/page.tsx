@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search, FolderOpen, Upload, Award } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
@@ -23,21 +23,21 @@ const careerGoals = [
     title: "RPL Portfolio Preparation",
     body: "We audit your work history and structure site photos, logs, contracts and references into a decision-ready RPL evidence portfolio.",
     cta: "Explore RPL portfolio preparation",
-    to: "/resources",
+    to: "/resources#rpl-evidence-guides",
   },
   {
     step: "02 / Licensing",
     title: "Licensing Service",
     body: "Step-by-step guidance on state and territory contractor licensing requirements, application criteria and the supporting documents each authority expects.",
     cta: "Explore licensing service",
-    to: "/services",
+    to: "/resources#licence-forms",
   },
   {
     step: "03 / Assessment",
     title: "Skills Assessment",
     body: "Preparation support for occupational skills assessments — ANZSCO task mapping, reference letters and employment evidence for bodies such as TRA, VETASSESS and ACWA.",
     cta: "Explore skills assessment",
-    to: "/services",
+    to: "/resources#migration-forms",
   },
 ] as const;
 
@@ -105,16 +105,16 @@ const steps = [
 const tools = [
   {
     icon: "ClipboardList",
-    title: "RPL Readiness Quiz",
-    body: "A 2-minute check on experience years, tax and pay records and on-site photo availability, giving you an instant Portfolio Readiness Score for a qualification.",
-    cta: "Start the RPL quiz",
+    title: "RPL Readiness Guide",
+    body: "A quick self-check on experience years, tax and pay records and on-site photo availability, to help you gauge your portfolio readiness for a qualification.",
+    cta: "Read the RPL readiness guide",
     href: "/rpl-readiness",
   },
   {
     icon: "PlaneTakeoff",
-    title: "Skills Assessment for Visa Readiness Quiz",
-    body: "The same 2-minute check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.",
-    cta: "Check visa readiness",
+    title: "Visa Readiness Guide",
+    body: "A quick self-check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.",
+    cta: "Read the visa readiness guide",
     href: "/visa-readiness",
   },
   {
@@ -212,7 +212,7 @@ export default function HomePage() {
                 </Link>
               </Button>
               <Button variant="heroOutline" size="xl" asChild>
-                <a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a>
+                <a href={BOOKING_HREF}>{BOOKING_LABEL}</a>
               </Button>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-primary-foreground/70 animate-hero" style={{ "--hero-delay": "380ms" } as CSSProperties}>
@@ -354,26 +354,26 @@ export default function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                icon: "Search",
+                Icon: Search,
                 title: "Skills audit",
                 body: "We review your work history, qualifications and tax records to identify which units you may already satisfy.",
               },
               {
-                icon: "FolderOpen",
+                Icon: FolderOpen,
                 title: "Evidence collection",
                 body: "Gather site photos, job logs, contracts, references and certificates that prove your competence.",
               },
               {
-                icon: "Upload",
+                Icon: Upload,
                 title: "Portfolio submission",
                 body: "We structure your evidence into a decision-ready portfolio and submit it to an independent RTO for assessment.",
               },
               {
-                icon: "Award",
+                Icon: Award,
                 title: "Recognition outcome",
                 body: "The RTO issues credit for what you already know, so you can move toward licensing or a skills assessment.",
               },
-            ].map(({ icon: Icon, title, body }, i) => (
+            ].map(({ Icon, title, body }, i) => (
               <div
                 key={title}
                 data-reveal
@@ -381,7 +381,7 @@ export default function HomePage() {
                 className="reveal group rounded-xl border border-border bg-card hover:border-accent/60 p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <span className="inline-flex size-10 items-center justify-center rounded-lg icon-pop bg-accent-gradient text-accent-foreground transition-transform duration-300 group-hover:scale-110">
-                  <IconComponent name={iconMap[Icon] ?? Icon} />
+                  <Icon className="size-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{body}</p>
@@ -498,11 +498,11 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 reveal" data-reveal style={{ "--reveal-delay": "160ms" } as CSSProperties}>
             <Button variant="hero" size="xl" asChild>
-              <a href={BOOKING_HREF} target="_blank" rel="noreferrer">{BOOKING_LABEL}</a>
+              <a href={BOOKING_HREF}>{BOOKING_LABEL}</a>
             </Button>
             <Button variant="heroOutline" size="xl" asChild>
-              <Link href="/skills-check">
-                Take the readiness quiz
+              <Link href="/rpl-readiness">
+                Read the readiness guide
               </Link>
             </Button>
           </div>
