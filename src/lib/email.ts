@@ -54,9 +54,9 @@ export async function sendContactEmail(data: { name: string; email: string; phon
     {
       from: FROM,
       to: EMAIL,
-      subject: `New RPL enquiry — ${data.trade}`,
+      subject: data.trade ? `New RPL enquiry — ${data.trade}` : "New RPL enquiry",
       reply_to: data.email,
-      html: `<p><strong>Name:</strong> ${data.name}</p><p><strong>Email:</strong> ${data.email}</p><p><strong>Phone:</strong> ${data.phone}</p><p><strong>Trade:</strong> ${data.trade}</p><p><strong>Message:</strong> ${data.message}</p>`,
+      html: `<p><strong>Name:</strong> ${data.name}</p><p><strong>Email:</strong> ${data.email}</p><p><strong>Phone:</strong> ${data.phone}</p><p><strong>Trade:</strong> ${data.trade || "—"}</p><p><strong>Message:</strong> ${data.message}</p>`,
     },
     "contact notification"
   );

@@ -97,7 +97,7 @@ export function validateContactForm(body: Record<string, unknown>) {
   if (!name || name.length < 2) return { valid: false, error: "Name is required." };
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { valid: false, error: "Valid email is required." };
   if (!phone || phone.length < 5) return { valid: false, error: "Valid phone is required." };
-  if (!trade) return { valid: false, error: "Trade is required." };
+  // Goal/trade is optional; leave it empty when the visitor does not pick one.
 
   return { valid: true, data: { name, email, phone, trade, message } };
 }
