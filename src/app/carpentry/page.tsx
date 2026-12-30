@@ -1,4 +1,4 @@
-import TradePage from "../trade-page";
+﻿import TradePage from "../trade-page";
 
 type TradeContent = {
   slug: string;
@@ -22,6 +22,10 @@ type TradeContent = {
   quizQuestions: { question: string; options: { label: string; score: number }[] }[];
   faqHeading: string;
   faqs: { q: string; a: string }[];
+};
+
+export const metadata = {
+  title: "Carpentry | Skills Connect",
 };
 
 const carpentryData: TradeContent = {

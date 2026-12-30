@@ -1,10 +1,14 @@
-import { ArrowRight, BadgeCheck, BriefcaseBusiness, Building2, Check, FileCheck2, Globe2, Handshake, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
+﻿import { ArrowRight, BadgeCheck, BriefcaseBusiness, Building2, Check, FileCheck2, Globe2, Handshake, HeartHandshake, Scale, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BOOKING_HREF, BOOKING_LABEL, QUIZ_HREF } from "@/lib/contact";
+
+export const metadata = {
+  title: "About Us | Skills Connect",
+};
 
 const services = [
   { icon: FileCheck2, title: "RPL portfolio preparation", body: "We gather, audit and organise site photos, job records, tax documents and employer references into a decision-ready evidence package for independent RTO evaluation." },

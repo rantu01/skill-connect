@@ -1,5 +1,9 @@
-import { SiteFooter } from "@/components/SiteFooter";
+﻿import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+
+export const metadata = {
+  title: "Terms & Conditions | Skills Connect",
+};
 
 export default function TermsPage() {
   return (

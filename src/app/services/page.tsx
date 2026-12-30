@@ -1,10 +1,14 @@
-import { BadgeCheck, Briefcase, ClipboardList, Compass, FileCheck2, Globe2, HardHat, TrendingUp, Zap } from "lucide-react";
+﻿import { BadgeCheck, Briefcase, ClipboardList, Compass, FileCheck2, Globe2, HardHat, TrendingUp, Zap } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BOOKING_HREF, BOOKING_LABEL, QUIZ_HREF } from "@/lib/contact";
+
+export const metadata = {
+  title: "Services | Skills Connect",
+};
 
 const iconMap: Record<string, any> = { TrendingUp, Briefcase, ClipboardList, Compass, FileCheck2, Globe2, HardHat, Zap };
 
@@ -23,7 +27,7 @@ const pillars = [
 ];
 
 const tools = [
-  { icon: "ClipboardList", title: "RPL & migration readiness quiz", body: "A 2-minute interactive tool assessing experience years, tax and pay records and site photo availability for an instant Portfolio Readiness Score.", cta: "Start the quiz", href: "/rpl-readiness" },
+  { icon: "ClipboardList", title: "RPL & migration readiness guide", body: "A quick self-check on experience years, tax and pay records and site photo availability to help you gauge your portfolio readiness.", cta: "Read the readiness guide", href: "/rpl-readiness" },
   { icon: "FileCheck2", title: "Trade-specific evidence checklists", body: "Downloadable guides such as the Carpentry Evidence Vault Checklist and the Community Services Duty-Mapping Guide.", cta: "Get a checklist", href: "/resources#rpl-evidence-guides" },
   { icon: "Globe2", title: "Migration document readiness checklist", body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.", cta: "Download the guide", href: "/resources#migration-forms" },
 ];

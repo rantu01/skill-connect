@@ -1,6 +1,10 @@
-import { SiteFooter } from "@/components/SiteFooter";
+﻿import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PHONE } from "@/lib/contact";
+
+export const metadata = {
+  title: "Privacy Policy | Skills Connect",
+};
 
 export default function PrivacyPolicyPage() {
   return (

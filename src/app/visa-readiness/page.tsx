@@ -7,9 +7,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { BOOKING_HREF, BOOKING_LABEL } from "@/lib/contact";
 
 export const metadata = {
-  title: "Skills Assessment for Visa Readiness | Skills Connect",
+  title: "Visa Readiness Guide | Skills Connect",
   description:
-    "The same 2-minute check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.",
+    "A quick self-check read against migration requirements: ANZSCO occupation match, employment reference quality and document coverage for TRA or VETASSESS.",
 };
 
 const keyAreas = [
@@ -49,10 +49,10 @@ export default function VisaReadinessPage() {
         <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
           <p className="section-eyebrow">Readiness guide</p>
           <h1 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-5xl">
-            Skills Assessment for Visa Readiness
+            Visa Readiness Guide
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-primary-foreground/80">
-            The same 2-minute check read against migration requirements: ANZSCO occupation
+            A quick self-check read against migration requirements: ANZSCO occupation
             match, employment reference quality and document coverage for TRA or VETASSESS.
           </p>
         </div>
