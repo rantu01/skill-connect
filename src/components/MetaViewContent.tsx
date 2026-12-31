@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { isMetaPixelEnabled, trackMetaEvent } from "@/lib/meta-pixel";
+import { isMetaPixelEnabled } from "@/lib/meta-pixel";
+import { trackMetaLead } from "@/lib/meta-track";
 import { getViewContent } from "@/lib/meta-view-content";
 
 // Module-level "last view" guard: prevents duplicate fires on re-render or
@@ -15,7 +16,7 @@ function fireViewContentOnce(pathname: string, hash: string) {
   if (lastViewKey === key) return;
   lastViewKey = key;
   const info = getViewContent(pathname, hash);
-  if (info) trackMetaEvent("ViewContent", info);
+  if (info) trackMetaLead({ eventName: "ViewContent", params: info });
 }
 
 export function MetaViewContent() {

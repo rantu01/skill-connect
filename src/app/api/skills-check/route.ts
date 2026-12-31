@@ -68,10 +68,14 @@ export async function POST(request: Request) {
       cv = { filename, contentBase64 };
     }
 
-    await sendSkillsCheckEmail({ ...data, cv });
-    await sendSkillsCheckConfirmation(data.email, data.firstName, data.qualification);
+    const [notificationSent] = await Promise.all([
+      sendSkillsCheckEmail({ ...data, cv }),
+      sendSkillsCheckConfirmation(data.email, data.firstName, data.qualification),
+    ]);
 
-    return NextResponse.json({ success: true });
+    // Submission is accepted even when outgoing email delivery is unavailable;
+    // emailDelivered=false lets the browser offer an email-app fallback.
+    return NextResponse.json({ success: true, emailDelivered: notificationSent });
   } catch (error) {
     console.error("Skills check API error:", error);
     return NextResponse.json({ error: "Failed to submit your skills check" }, { status: 500 });

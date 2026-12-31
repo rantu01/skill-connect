@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { BOOKING_HREF, BOOKING_LABEL } from "@/lib/contact";
+import { BOOKING_HREF, BOOKING_LABEL, EMAIL_HREF } from "@/lib/contact";
 import { newEventId } from "@/lib/meta-pixel";
 import { trackMetaLead } from "@/lib/meta-track";
 import {
@@ -209,7 +209,7 @@ export function SkillsCheckForm() {
             : null,
         }),
       });
-      const data = (await res.json()) as { error?: string; success?: boolean };
+      const data = (await res.json()) as { error?: string; success?: boolean; emailDelivered?: boolean };
       if (!res.ok || !data.success) {
         setSubmitError(data.error || "Something went wrong. Please try again.");
         return;
@@ -243,6 +243,24 @@ export function SkillsCheckForm() {
         userData: metaUserData,
       });
       setDone(true);
+      if (data.emailDelivered === false) {
+        const body = [
+          `Name: ${firstName.trim()} ${lastName.trim()}`,
+          `Email: ${email.trim()}`,
+          `Phone: ${phone.trim()}`,
+          `Industry: ${industry}`,
+          `Qualification: ${qualification}`,
+          `Experience: ${years} (${location})`,
+          `State: ${state}`,
+          `Formal qualifications: ${hasFormal}`,
+          questions.trim() ? `Questions: ${questions.trim()}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
+        const fallback = document.createElement("a");
+        fallback.href = `${EMAIL_HREF}?subject=${encodeURIComponent(`Skills check — ${qualification}`)}&body=${encodeURIComponent(body)}`;
+        fallback.click();
+      }
     } catch {
       setSubmitError("Something went wrong. Please check your connection and try again.");
     } finally {
@@ -256,7 +274,10 @@ export function SkillsCheckForm() {
         <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-accent/15">
           <CheckCircle2 className="size-8 text-accent" />
         </span>
-        <h2 className="mt-6 text-3xl font-bold sm:text-4xl">Thanks, {firstName}! Your skills check is complete.</h2>
+        <h2 className="mt-6 text-3xl font-bold sm:text-4xl">
+          Thanks, {firstName}!{" "}
+          <span className="block">Your skills check is complete.</span>
+        </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
           A Skills Connect consultant will review your experience and be in touch shortly
           about your pathway to {qualification === NOT_SURE_YET ? "a recognised qualification" : qualification}.
@@ -372,7 +393,6 @@ export function SkillsCheckForm() {
               className="mt-4 h-12 w-full rounded-lg border border-border bg-background px-4 text-sm shadow-card outline-none focus:border-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
               <option value="">Select Qualification</option>
-              {industry && <option value={NOT_SURE_YET}>{NOT_SURE_YET}</option>}
               {qualOptions.map((q) => (
                 <option key={q} value={q}>{q}</option>
               ))}

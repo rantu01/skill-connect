@@ -195,7 +195,7 @@ export function GuidesDirectory({
       </div>
 
       <p className="mt-6 text-sm text-muted-foreground" role="status">
-        Showing {filtered.length} of {RPL_GUIDES.length} guides
+        Showing {filtered.length} of {RPL_GUIDES.length} guide{filtered.length === 1 ? "" : "s"}
         {(industry !== "All" || category !== "All" || query.trim() || savedOnly) && (
           <>
             {" "}
@@ -265,12 +265,22 @@ export function GuidesDirectory({
                 <p className="mt-3 text-xs text-muted-foreground">Updated {guide.updated}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4">
                   <Link
-                    href={`/rpl-evidence-guides/${guide.slug}`}
+                    href={guide.pageHref ?? `/rpl-evidence-guides/${guide.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
                   >
                     Read guide <ArrowRight className="size-4" />
                   </Link>
-                  {details && <GuideDownloadButton input={toPdfInput(guide, details)} />}
+                  {details ? (
+                    <GuideDownloadButton input={toPdfInput(guide, details)} />
+                  ) : guide.handbookPdfHref ? (
+                    <a
+                      href={guide.handbookPdfHref}
+                      download
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
+                    >
+                      Download handbook
+                    </a>
+                  ) : null}
                 </div>
               </article>
             );
