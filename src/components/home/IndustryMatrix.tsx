@@ -169,6 +169,7 @@ const rows: Row[] = [
     category: "Building & Construction",
     gate: "Licence",
     pathways: QL,
+    link: "/diploma-building-construction",
   },
   {
     role: "Shopfitter / joiner on site",
