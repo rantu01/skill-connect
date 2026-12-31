@@ -460,3 +460,18 @@ section [class*="shadow-card"]:hover {
     break-inside: avoid;
   }
 }
+
+/* Small-screen fixes: allow nowrap utilities (e.g. button labels) to wrap
+   so long CTAs do not force horizontal scroll at ~320px. */
+@media (max-width: 640px) {
+  .whitespace-nowrap {
+    white-space: normal;
+  }
+}
+
+/* Prevent horizontal scroll caused by decorative/fixed-width content. */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}

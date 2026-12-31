@@ -20,16 +20,16 @@ const impact = [
 ];
 
 const pillars = [
-  { icon: "FileCheck2", name: "RPL evidence preparation", goal: "Turn years of informal workplace history into formal qualification credits.", role: "We audit, gather and format your site photos, safety logs, contracts and references into a structured RPL portfolio ready for evaluation.", boundary: "Skills Connect is an independent evidence preparation consultancy, not an RTO. Formal RPL assessment and qualification issuance are conducted strictly by accredited independent RTOs." },
-  { icon: "HardHat", name: "Trade licensing advisory", goal: "Become a fully licensed trade contractor (Fair Trading, VBA, QBCC) or registered supervisor.", role: "State boards require a prerequisite trade qualification. We help build the evidence portfolio to gain it through an independent RTO, then guide your state contractor licence paperwork.", boundary: "Trade licences are granted solely by the relevant state government licensing authorities." },
-  { icon: "Compass", name: "Career counselling & pathway mapping", goal: "Step into supervisory roles, secure wage increases or transition across industries.", role: "One-on-one sessions mapping your current skills against vocational benchmarks (TAE, BSB, FNS, CHC) to create a step-by-step career development plan.", boundary: "Skills Connect provides non-accredited career coaching and advisory guidance." },
-  { icon: "BadgeCheck", name: "Skills assessment guidance for migration", goal: "Secure positive occupational skills assessments for Australian visas.", role: "ANZSCO task mapping, employment reference formatting and tax record structuring for assessing bodies such as TRA, VETASSESS and ACWA.", boundary: "Skills Connect is not a migration agency or assessing body and does not issue visa approvals or legal advice." },
+  { icon: "FileCheck2", name: "RPL evidence preparation", goal: "Turn years of informal workplace history into formal qualification credits.", role: "We audit, gather and format your site photos, safety logs, contracts and references into a structured RPL portfolio ready for evaluation.", boundary: "Skills Connect is an independent evidence preparation consultancy, not an RTO. Formal RPL assessment and qualification issuance are conducted strictly by accredited independent RTOs.", cta: { href: "/skills-check", label: "Start skills check" } },
+  { icon: "HardHat", name: "Trade licensing advisory", goal: "Become a fully licensed trade contractor (Fair Trading, VBA, QBCC) or registered supervisor.", role: "State boards require a prerequisite trade qualification. We help build the evidence portfolio to gain it through an independent RTO, then guide your state contractor licence paperwork.", boundary: "Trade licences are granted solely by the relevant state government licensing authorities.", cta: { href: "/resources#licence-forms", label: "View licence forms" } },
+  { icon: "Compass", name: "Career counselling & pathway mapping", goal: "Step into supervisory roles, secure wage increases or transition across industries.", role: "One-on-one sessions mapping your current skills against vocational benchmarks (TAE, BSB, FNS, CHC) to create a step-by-step career development plan.", boundary: "Skills Connect provides non-accredited career coaching and advisory guidance.", cta: { href: "/book", label: "Book free audit" } },
+  { icon: "BadgeCheck", name: "Skills assessment guidance for migration", goal: "Secure positive occupational skills assessments for Australian visas.", role: "ANZSCO task mapping, employment reference formatting and tax record structuring for assessing bodies such as TRA, VETASSESS and ACWA.", boundary: "Skills Connect is not a migration agency or assessing body and does not issue visa approvals or legal advice.", cta: { href: "/resources#migration-forms", label: "View migration forms" } },
 ];
 
 const tools = [
   { icon: "ClipboardList", title: "RPL & migration readiness guide", body: "A quick self-check on experience years, tax and pay records and site photo availability to help you gauge your portfolio readiness.", cta: "Read the readiness guide", href: "/rpl-readiness" },
   { icon: "FileCheck2", title: "Trade-specific evidence checklists", body: "Downloadable guides such as the Carpentry Evidence Vault Checklist and the Community Services Duty-Mapping Guide.", cta: "Get a checklist", href: "/resources#rpl-evidence-guides" },
-  { icon: "Globe2", title: "Migration document readiness checklist", body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.", cta: "Download the guide", href: "/resources#migration-forms" },
+  { icon: "Globe2", title: "Migration document readiness checklist", body: "Reference letter structures, bank statement proofing and ANZSCO task mapping criteria for TRA and VETASSESS.", cta: "View migration forms", href: "/resources#migration-forms" },
 ];
 
 export default function ServicesPage() {
@@ -69,7 +69,7 @@ export default function ServicesPage() {
           <p className="section-eyebrow">Core service pillars</p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">How RPL integrates with every service</h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-             {pillars.map(({ icon: Icon, name, goal, role, boundary }) => {
+             {pillars.map(({ icon: Icon, name, goal, role, boundary, cta }) => {
                const IconComponent = iconMap[Icon];
                return (
                  <article key={name} className="flex flex-col rounded-xl border border-border bg-card p-7 shadow-card">
@@ -80,6 +80,11 @@ export default function ServicesPage() {
                      <div><dt className="font-semibold">Our role</dt><dd className="text-muted-foreground">{role}</dd></div>
                    </dl>
                    <p className="mt-5 rounded-lg border-l-2 border-accent bg-muted p-4 text-xs text-muted-foreground"><span className="font-semibold text-foreground">Compliance boundary: </span>{boundary}</p>
+                   {cta && (
+                     <Button variant="outline" className="mt-6 self-start" asChild>
+                       <Link href={cta.href}>{cta.label}</Link>
+                     </Button>
+                   )}
                  </article>
                );
              })}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar, Mail, MapPin, Phone } from "lucide-react";
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useState, useEffect, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ import {
   PHONE,
   PHONE_HREF,
 } from "@/lib/contact";
-import { trackMetaEvent } from "@/lib/meta-pixel";
 import { trackMetaLead } from "@/lib/meta-track";
 
 const CAREER_ROLES: Record<string, string> = {
@@ -32,15 +31,22 @@ function ContactPageContent() {
   const roleTitle = CAREER_ROLES[roleParam] ?? "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
+  // Clear success/error state when navigating to plain /contact (no role) or changing role
+  useEffect(() => {
+    setStatus((prev) => (prev === "idle" ? "idle" : "idle"));
+  }, [roleTitle]);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const goal = String(formData.get("goal") ?? "");
     const payload = {
       name: String(formData.get("name") ?? ""),
       phone: String(formData.get("phone") ?? ""),
       email: String(formData.get("email") ?? ""),
-      goal: String(formData.get("goal") ?? ""),
+      goal,
+      trade: goal,
       message: String(formData.get("message") ?? ""),
     };
 
@@ -51,7 +57,8 @@ function ContactPageContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.ok) {
+      const data = (await res.json()) as { success?: boolean; emailDelivered?: boolean };
+      if (res.ok && data.success) {
         setStatus("sent");
         trackMetaLead({
           eventName: "Lead",
@@ -65,6 +72,12 @@ function ContactPageContent() {
           },
         });
         form.reset();
+        if (data.emailDelivered === false) {
+          const body = [`Name: ${payload.name}`, `Phone: ${payload.phone}`, `Email: ${payload.email}`, `Goal: ${payload.goal}`, ``, payload.message].join("\n");
+          const fallback = document.createElement("a");
+          fallback.href = `${EMAIL_HREF}?subject=${encodeURIComponent(`Callback request from ${payload.name}`)}&body=${encodeURIComponent(body)}`;
+          fallback.click();
+        }
         return;
       }
       throw new Error("send_failed");
@@ -104,7 +117,7 @@ function ContactPageContent() {
                 <div>
                   <h3 className="font-semibold">Phone</h3>
                   <p className="mt-1 text-sm text-muted-foreground">Call us for a free skills audit or to discuss your pathway.</p>
-                  <a href={PHONE_HREF} onClick={() => trackMetaEvent("Contact", { contact_channel: "phone" })} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{PHONE}</a>
+                  <a href={PHONE_HREF} onClick={() => trackMetaLead({ eventName: "Contact", params: { contact_channel: "phone" } })} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{PHONE}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-card">
@@ -112,7 +125,7 @@ function ContactPageContent() {
                 <div>
                   <h3 className="font-semibold">Email</h3>
                   <p className="mt-1 text-sm text-muted-foreground">Send your enquiry and we'll reply within one business day.</p>
-                  <a href={EMAIL_HREF} onClick={() => trackMetaEvent("Contact", { contact_channel: "email" })} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{EMAIL}</a>
+                  <a href={EMAIL_HREF} onClick={() => trackMetaLead({ eventName: "Contact", params: { contact_channel: "email" } })} className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">{EMAIL}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-card">

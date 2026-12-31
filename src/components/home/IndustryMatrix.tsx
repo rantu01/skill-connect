@@ -160,7 +160,6 @@ const rows: Row[] = [
     category: "Building & Construction",
     gate: "Licence",
     pathways: QL,
-    link: "/carpentry",
   },
   {
     role: "Builder running own projects",
@@ -170,6 +169,7 @@ const rows: Row[] = [
     category: "Building & Construction",
     gate: "Licence",
     pathways: QL,
+    link: "/diploma-building-construction",
   },
   {
     role: "Shopfitter / joiner on site",
@@ -584,7 +584,7 @@ export function IndustryMatrix() {
   const activePathway = pathways.find((p) => p.id === pathway);
 
   return (
-    <section id="industries" className="bg-background py-20 sm:py-28">
+    <section id="industries" className="bg-background py-20 sm:py-28 pb-20 sm:pb-28">
       <div className="mx-auto max-w-6xl px-6">
         <p className="section-eyebrow reveal" data-reveal>Browse by pathway</p>
         <h2 className="mt-3 text-3xl font-bold sm:text-4xl reveal" data-reveal style={{ "--reveal-delay": "60ms" } as CSSProperties}>
@@ -620,7 +620,7 @@ export function IndustryMatrix() {
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-4 text-base font-semibold">{name}</h3>
-                <p className="mt-1 text-sm font-medium text-accent">"{quote}"</p>
+                <p className="mt-1 text-sm font-medium text-accent">&ldquo;{quote}&rdquo;</p>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{body}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground group-hover:text-accent">
                   {active ? "Selected" : "Choose this pathway"}
@@ -659,7 +659,7 @@ export function IndustryMatrix() {
         {pathway && sector && (
           <>
             <p className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted-foreground animate-card-in">
-              Step 3 — {sector} qualifications for "{activePathway?.quote}"
+              Step 3 &mdash; {sector} qualifications for &ldquo;{activePathway?.quote}&rdquo;
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {visible.map((r, i) => (

@@ -38,7 +38,14 @@ export default async function RplGuideDetailPage({
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
   const details = getGuideDetails(slug);
-  if (!guide || !details) notFound();
+  if (!guide) notFound();
+  if (!details) {
+    if (guide.pageHref) {
+      const { redirect } = await import("next/navigation");
+      redirect(guide.pageHref);
+    }
+    notFound();
+  }
   const pdfInput = toPdfInput(guide, details);
   const evidenceRows = Array.from(
     { length: Math.max(details.acceptable.length, details.unacceptable.length) },

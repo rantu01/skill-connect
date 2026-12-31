@@ -11,6 +11,7 @@ import {
 
 const ALLOWED_EVENTS = new Set([
   "PageView",
+  "ViewContent",
   "Lead",
   "CompleteRegistration",
   "Contact",
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
     const fbc =
       (typeof rawUser.fbc === "string" && rawUser.fbc) || getCookieFromRequest(request, "_fbc");
 
-    await sendCapiEvent({
+    const result = await sendCapiEvent({
       eventName,
       eventId,
       eventSourceUrl,
@@ -70,7 +71,10 @@ export async function POST(request: Request) {
       },
     });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: result.ok,
+      ...(result.eventsReceived !== undefined ? { events_received: result.eventsReceived } : {}),
+    });
   } catch (error) {
     console.error("[meta-capi] route error", {
       message: error instanceof Error ? error.message : String(error),

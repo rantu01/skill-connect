@@ -63,7 +63,7 @@ export default async function IndustriesPage({
                     </div>
                     <div>
                       <p className="font-semibold">{ind}</p>
-                      <p className="text-xs text-muted-foreground">{count} guides available</p>
+                      <p className="text-xs text-muted-foreground">{count} guide{count === 1 ? "" : "s"} available</p>
                     </div>
                   </div>
                 </Link>

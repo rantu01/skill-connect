@@ -12,6 +12,10 @@ export type RplGuide = {
   description: string;
   // Top-level trade pathway page slug in this project (if one exists)
   pathwaySlug?: string;
+  // Optional direct page link (used for handbook/landing pages outside /rpl-evidence-guides/[slug])
+  pageHref?: string;
+  // Optional handbook PDF for direct download from listings
+  handbookPdfHref?: string;
 };
 
 export const RPL_INDUSTRIES = [
@@ -70,6 +74,19 @@ export function countGuidesByBroadIndustry(industry: string): number {
 // Source: reference website /resources and /rpl-evidence-guides listings
 // (titles, qualification codes and descriptions match the reference cards).
 export const RPL_GUIDES: RplGuide[] = [
+  {
+    slug: "diploma-building-construction",
+    trade: "Building and Construction (Building)",
+    code: "CPC50220",
+    qualification: "Diploma of Building and Construction (Building)",
+    industry: "Building & Construction",
+    category: "Construction",
+    updated: "31 December 2026",
+    description:
+      "Candidate handbook for site managers, supervisors and builders seeking CPC50220 through RPL. Covers eligibility, the 4-step process, evidence checklist and important RTO notice.",
+    pageHref: "/diploma-building-construction",
+    handbookPdfHref: "/handbooks/cpc50220-candidate-handbook.pdf",
+  },
   {
     slug: "vetassess-acwa-skills-assessment",
     trade: "VETASSESS & ACWA Skills Assessment",

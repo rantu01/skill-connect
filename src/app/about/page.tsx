@@ -53,7 +53,7 @@ export default function AboutPage() {
               <h1 className="mt-5 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">Bridge the gap between your workplace experience and official Australian recognition</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80 sm:text-xl">We help experienced tradespeople, health professionals and skilled workers turn real-world evidence into clear pathways toward recognised qualifications, state licences and migration outcomes.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button variant="hero" size="xl" asChild><Link href="/industries">Check your pathway <ArrowRight /></Link></Button>
+                <Button variant="hero" size="xl" asChild><Link href="/skills-check">Check your pathway <ArrowRight /></Link></Button>
                 <Button variant="heroOutline" size="xl" asChild><a href={BOOKING_HREF}>{BOOKING_LABEL}</a></Button>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-6">
             <p className="section-eyebrow">What we do</p>
-            <div className="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end"><h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Four pathways. One clear evidence strategy.</h2><p className="max-w-md text-muted-foreground">We translate practical experience into organised, professional documentation suited to the outcome you are pursuing.</p></div>
+            <div className="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end"><h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Three pathways. One clear evidence strategy.</h2><p className="max-w-md text-muted-foreground">We translate practical experience into organised, professional documentation suited to the outcome you are pursuing.</p></div>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {services.map(({ icon: Icon, title, body }) => (
                 <article key={title} className="rounded-lg border border-border bg-card p-7 shadow-card">

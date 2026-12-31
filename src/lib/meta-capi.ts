@@ -95,8 +95,14 @@ export function isCapiEnabled(): boolean {
   return META_PIXEL_ID.length > 0 && META_CAPI_ACCESS_TOKEN.length > 0;
 }
 
-export async function sendCapiEvent(input: CapiEventInput): Promise<void> {
-  if (!isCapiEnabled()) return;
+export type CapiSendResult = {
+  ok: boolean;
+  status?: number;
+  eventsReceived?: number;
+};
+
+export async function sendCapiEvent(input: CapiEventInput): Promise<CapiSendResult> {
+  if (!isCapiEnabled()) return { ok: false };
 
   const event = {
     event_name: input.eventName,
@@ -133,12 +139,23 @@ export async function sendCapiEvent(input: CapiEventInput): Promise<void> {
         eventId: input.eventId,
         response: text.slice(0, 500),
       });
+      return { ok: false, status: res.status };
     }
+    const result = (await res.json().catch(() => null)) as { events_received?: number } | null;
+    const eventsReceived = typeof result?.events_received === "number" ? result.events_received : undefined;
+    console.log("[meta-capi] event sent", {
+      eventName: input.eventName,
+      eventId: input.eventId,
+      status: res.status,
+      eventsReceived,
+    });
+    return { ok: true, status: res.status, eventsReceived };
   } catch (err) {
     console.error("[meta-capi] event send error", {
       eventName: input.eventName,
       eventId: input.eventId,
       message: err instanceof Error ? err.message : String(err),
     });
+    return { ok: false };
   }
 }

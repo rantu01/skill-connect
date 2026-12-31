@@ -21,7 +21,11 @@ function IconComponent({ name }: { name: string }) {
   );
 }
 
+const isCommunityService = (slug: string) =>
+  ["disability-support", "individual-support", "ageing-support", "community-services", "health-services-assistance", "allied-health-assistance", "counselling", "remedial-massage", "occupational-therapy-assistance"].includes(slug);
+
 export default function TradePage({ data }: { data: { slug: string; audience: string; h1: string; heroIntro: string; heroSteps: string[]; qualifications: { code: string; name: string; note: string }[]; evidenceItems: string[]; outcomeTabs: { id: string; label: string; icon: string; heading: string; intro: string; points: { title: string; body: string }[]; cta: string }[]; costOfInaction: { icon: string; staying: string; certified: string }[]; quizHeading: string; quizQuestions: { question: string; options: { label: string; score: number }[] }[]; faqHeading: string; faqs: { q: string; a: string }[] } }) {
+  const community = isCommunityService(data.slug);
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader ctaHref="#quiz" ctaLabel="Check eligibility" ctaExternal={false} />
@@ -47,8 +51,8 @@ export default function TradePage({ data }: { data: { slug: string; audience: st
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2">
           <div>
             <p className="section-eyebrow">The foundation</p>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">One qualification sits behind every outcome</h2>
-            <p className="mt-4 text-muted-foreground">Whether your goal is better pay, a state tradesperson certificate or a TRA skills assessment, the same credential unlocks it: a nationally recognised Certificate III, issued by an accredited independent RTO through Recognition of Prior Learning.</p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{community ? "One qualification supports multiple pathways" : "One qualification sits behind every outcome"}</h2>
+            <p className="mt-4 text-muted-foreground">{community ? "Whether your goal is professional registration, a career step-up or a skills assessment outcome, the same credential unlocks it: a nationally recognised qualification, issued by an accredited independent RTO through Recognition of Prior Learning." : "Whether your goal is better pay, a state tradesperson certificate or a TRA skills assessment, the same credential unlocks it: a nationally recognised Certificate III, issued by an accredited independent RTO through Recognition of Prior Learning."}</p>
             <div className="mt-8 space-y-3">
               {data.qualifications.map((q) => (
                 <div key={q.code} className="rounded-lg border border-border bg-card p-4 shadow-card">
@@ -74,8 +78,8 @@ export default function TradePage({ data }: { data: { slug: string; audience: st
       <section id="outcomes" className="border-b border-border bg-secondary py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <p className="section-eyebrow">Choose your outcome</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">One trade, three destinations</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">Pick the goal that matches yours — the pathway, paperwork and decision-maker differ, but all three start with the same evidence portfolio.</p>
+          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{community ? "One role, multiple pathways" : "One trade, three destinations"}</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">{community ? "Pick the goal that matches yours — the pathway, paperwork and decision-maker differ, but all start with the same evidence portfolio." : "Pick the goal that matches yours — the pathway, paperwork and decision-maker differ, but all three start with the same evidence portfolio."}</p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {data.outcomeTabs.map((tab) => (
               <div key={tab.id} className="rounded-xl border border-border bg-card p-7 shadow-card">

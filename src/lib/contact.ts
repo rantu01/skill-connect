@@ -1,5 +1,5 @@
 export const PHONE = "0488 289 005";
-export const PHONE_HREF = "tel:0488289005";
+export const PHONE_HREF = "tel:+61488289005";
 export const PHONE_ALT = "0468 289 005";
 export const PHONE_ALT_HREF = "tel:0468289005";
 export const EMAIL = "admin@skillsconnect.au";
@@ -9,7 +9,7 @@ export const ADDRESS_MAP_HREF = "https://maps.app.goo.gl/fMbiYq154ohCwZ9FA";
 export const BOOKING_HREF = "/book";
 export const BOOKING_LABEL = "Book a free skills audit";
 export const QUIZ_HREF = "/skills-check";
-export const QUIZ_LABEL = "Take the 2-minute eligibility quiz";
+export const QUIZ_LABEL = "Take the 60-second eligibility quiz";
 
 export type SkillsCheckPayload = {
   industry: string;
@@ -88,13 +88,16 @@ export function validateContactForm(body: Record<string, unknown>) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-  const trade = typeof body.trade === "string" ? body.trade.trim() : "";
+  // The contact form sends "goal"; accept "trade" for API compatibility.
+  const trade =
+    (typeof body.trade === "string" ? body.trade.trim() : "") ||
+    (typeof body.goal === "string" ? body.goal.trim() : "");
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
   if (!name || name.length < 2) return { valid: false, error: "Name is required." };
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { valid: false, error: "Valid email is required." };
   if (!phone || phone.length < 5) return { valid: false, error: "Valid phone is required." };
-  if (!trade) return { valid: false, error: "Trade is required." };
+  // Goal/trade is optional; leave it empty when the visitor does not pick one.
 
   return { valid: true, data: { name, email, phone, trade, message } };
 }
