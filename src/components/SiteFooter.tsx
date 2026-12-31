@@ -90,7 +90,7 @@ function ExternalFooterLink({
   return (
     <a
       className={`
-        group inline-flex items-start gap-3 text-sm leading-relaxed
+        group inline-flex items-center gap-2 text-sm leading-relaxed
         text-primary-foreground/75 transition-all duration-200
         hover:text-accent
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
@@ -144,7 +144,7 @@ export function SiteFooter() {
         <FooterColumn title="Skills Connect">
           <div className="space-y-3">
             <ExternalFooterLink href={ADDRESS_MAP_HREF} target="_blank" rel="noreferrer">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
+              <MapPin className="size-4 shrink-0 text-accent" />
               <span>{ADDRESS}</span>
             </ExternalFooterLink>
             <ExternalFooterLink href={PHONE_HREF}>
