@@ -22,6 +22,14 @@ const nextConfig = {
     };
     return config;
   },
+  async redirects() {
+    return [
+      { source: "/quiz", destination: "/skills-check", permanent: true },
+      { source: "/60-second-free-skills-check", destination: "/skills-check", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
